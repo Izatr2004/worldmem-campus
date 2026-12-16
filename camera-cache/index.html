@@ -3,13 +3,14 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Explore the camera cache | WorldMem</title>
+<title>Earlier camera cache experiment | WorldMem</title>
 <style>
 *{box-sizing:border-box}
 body{margin:0;background:#101918;color:#f0f5ea;font:16px/1.45 system-ui,sans-serif}
 main{width:min(1230px,94%);margin:3vh auto}
 header,nav,.line,.controls,.labels{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px}
 header{margin-bottom:22px}
+header + p{margin-bottom:20px;max-width:85ch}
 h1{font-size:clamp(24px,3.4vw,38px);margin:4px 0 0;letter-spacing:-.04em;font-weight:620}
 h2{font-size:18px;margin:0}
 .kicker{color:#99e2bd;font-weight:650;font-size:12px;letter-spacing:.16em}
@@ -41,11 +42,12 @@ footer{padding:16px 0;margin:18px 0 0;border-top:1px solid #354841}
 <main>
 <a href="../#demos" style="color:#a8e8bf">Back to method demos</a>
 <header>
-  <div><div class="kicker">WORLDMEM &nbsp; / &nbsp; UC SAN DIEGO</div><h1>Explore the camera cache</h1></div>
+  <div><div class="kicker">WORLDMEM &nbsp; / &nbsp; EARLIER EXPERIMENT</div><h1>Explore the camera cache</h1></div>
   <nav aria-label="Recording and view type">
     <button data-tab="trail">Campus route</button><button data-tab="walk">Walk branches</button><button data-tab="turn">360° turn</button>
   </nav>
 </header>
+<p>This earlier UC San Diego experiment used projected depth to align views. The <a href="../#pose-memory" style="color:#a8e8bf">current diffusion method</a> predicts views from camera poses and recorded frames without depth projection.</p>
 <section>
 <article>
   <div id="frame"><img id="photo" alt="Selected campus view"><span id="badge"></span></div>
@@ -127,7 +129,7 @@ function draw(){
     button.onclick=()=>{action=k;draw();el('choices').querySelector('[aria-pressed=true]').focus({preventScroll:true})};
     el('choices').append(button);
   }
-  el('note').textContent='These saved views guide video generation. Coordinates use estimated WorldMem blocks. Projected support is the fraction of the image covered by the aligned recording.';
+  el('note').textContent='Coordinates use estimated WorldMem blocks. Projected support is the fraction of the image covered by the aligned recording.';
   mapView(rows,i);
 }
 el('map').onclick=e=>{
